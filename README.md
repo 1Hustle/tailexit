@@ -30,7 +30,9 @@ TailExit scores any Solana token's **exit door** before you buy:
 
 <!-- TODO before submission: 2–4 screenshots/GIFs in screenshots/ (required by the rules).
      1) Trap-risk verdict  2) Board ranked by exit  3) Wallet trapped value  4) Score breakdown -->
-_Screenshots land here once the live CoinGecko key is wired (see `docs/PLAN.md`)._
+_Live CoinGecko Analyst key wired and verified 11 Dec 2026 (trending/new pools, token
+check, wallet balances all serving real Solana data). Screenshots to be captured from the
+live app before submission._
 
 ## Run it (judges: 30 seconds, zero dependencies)
 

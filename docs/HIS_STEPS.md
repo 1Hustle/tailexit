@@ -1,7 +1,8 @@
 # Thunter's exact steps — Long Tail / TailExit
 
-## ⏰ STEP 1 — TODAY/TOMORROW: claim the free CoinGecko Analyst key (deadline 12 Dec 23:59 UTC = 13 Dec 00:59 WAT)
-This is the single most time-critical step. After 12 Dec the free key is gone.
+## ✅ STEP 1 — DONE 11 Dec: CoinGecko Analyst key claimed, wired into the app server `.env`, and verified live
+(Trending/new pools, token check, and wallet balances all confirmed serving real Solana
+data on 11 Dec 2026. Key lives only in `.env`, gitignored, never committed.)
 
 1. Open https://superteam.fun/earn/hackathon/long-tail on your phone, sign in to Superteam Earn (your profile is already live).
 2. Tap the "claim it here" / access-form link (direct: https://tally.so/r/4arjxO).
