@@ -62,9 +62,17 @@ function applyTokenInfo(token, info) {
   if (a.name) token.name = a.name;
   if (a.symbol) token.symbol = a.symbol;
   token.gtScore = num(a.gt_score ?? a.gtScore);
-  // Authorities: explicit null = renounced (good). Missing field = unknown (undefined).
-  if ('mint_authority' in a) token.mintAuthority = a.mint_authority;
-  if ('freeze_authority' in a) token.freezeAuthority = a.freeze_authority;
+  // Authorities: CoinGecko reports "yes"/"no" strings (verified live 11 Dec 2026),
+  // not addresses. Normalize: "no"/null/false = renounced (null), "yes"/true =
+  // live marker, an address stays as-is. Missing field = unknown (undefined).
+  const normalizeAuthority = (v) => {
+    if (v === null || v === false || v === '' ||
+        (typeof v === 'string' && ['no', 'false', 'none', 'renounced'].includes(v.trim().toLowerCase()))) return null;
+    if (v === true || (typeof v === 'string' && ['yes', 'true'].includes(v.trim().toLowerCase()))) return 'live';
+    return v;
+  };
+  if ('mint_authority' in a) token.mintAuthority = normalizeAuthority(a.mint_authority);
+  if ('freeze_authority' in a) token.freezeAuthority = normalizeAuthority(a.freeze_authority);
   const holders = a.holders || {};
   token.holders = num(holders.count ?? a.holders_count);
   const dist = holders.distribution_percentage || {};

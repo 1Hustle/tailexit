@@ -44,6 +44,24 @@ test('components sum to the score and max out at 100', () => {
   }
 });
 
+test('CoinGecko "no" authority strings are renounced, not live', () => {
+  // Live token-info returns mint_authority/freeze_authority as "yes"/"no".
+  const base = { name: 'X', symbol: 'X', address: 'x', reserveUsd: 500_000, fdvUsd: 2_000_000, volume24hUsd: 100_000, gtScore: 80, top10Pct: 20 };
+  const renounced = scoreToken({ ...base, mintAuthority: 'no', freezeAuthority: 'no' });
+  assert.ok(!renounced.flags.some((f) => /authority is still live/.test(f.text)));
+  const live = scoreToken({ ...base, mintAuthority: 'yes', freezeAuthority: 'no' });
+  assert.ok(live.flags.some((f) => /Mint authority is still live/.test(f.text)));
+  assert.ok(!live.flags.some((f) => /Freeze authority is still live/.test(f.text)));
+  assert.equal(renounced.score - live.score, 8);
+});
+
+test('unknown authority scores neutral and says unknown, not renounced', () => {
+  const r = scoreToken({ name: 'X', symbol: 'X', address: 'x', reserveUsd: 50_000 });
+  const auth = r.components.find((c) => c.label === 'Mint / freeze authority');
+  assert.equal(auth.points, 7.5);
+  assert.match(auth.detail, /unknown/i);
+});
+
 test('unknown fields score neutral, never invented', () => {
   const r = scoreToken({ name: 'X', symbol: 'X', address: 'x', reserveUsd: 50_000 });
   assert.ok(r.score > 0 && r.score < 100);

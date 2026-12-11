@@ -11,10 +11,15 @@ Speak naturally — this is a guide, not a teleprompter. Total spoken words ≈ 
 
 **[0:25–1:10] The trap (paste a real thin/new token mint Flint picks that morning)**
 > "Here's a token that's pumping right now. Green chart. But look at the exit score —
-> [read score], TRAP RISK. The pool only holds [reserve]. Its FDV is [X] times the
-> liquidity. Mint authority is still live, so supply can be inflated after I buy. If I
-> put in $250, selling costs me [impact]% in price impact alone. The chart never told
-> me any of that."
+> [read score and verdict exactly as shown]. The pool only holds [reserve], so the
+> max sensible position is just [amount]. [Read the top two flags on screen — thin
+> pool, churn volume, young pool, live authority, whichever are actually shown.]
+> The chart never told me any of that."
+>
+> ⚠️ Read the flags that are on screen; never assume one. (11 Dec fix: CoinGecko
+> reports authority as "yes"/"no" — most pump.fun-style tokens have it renounced,
+> so a "mint authority still live" line is usually false. The app now parses it
+> correctly; say only what the verdict shows.)
 
 **[1:10–1:45] The healthy contrast (paste a deep-liquidity Solana token)**
 > "Same check on a healthy token: EXITABLE, [score] out of 100. Max sensible position —
@@ -25,8 +30,8 @@ Speak naturally — this is a guide, not a teleprompter. Total spoken words ≈ 
 
 **[1:45–2:20] The board (scroll to long-tail board, tap New pools)**
 > "This is the long-tail board: trending and new Solana pools from CoinGecko, ranked by
-> exit score — not by pump. The +200% token with a live mint authority sinks to the
-> bottom. The quiet survivor with real liquidity rises. That's discovery inverted:
+> exit score — not by pump. The pumping token with a thin pool sinks to the bottom.
+> The quiet survivor with real liquidity rises. That's discovery inverted:
 > find tokens you can actually leave."
 
 **[2:20–2:50] Wallet + close (wallet scan if live, else copy-verdict button)**

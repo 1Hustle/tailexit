@@ -87,11 +87,25 @@ function scoreToken(t, now = Date.now()) {
   add('Pool age', agePts, 10, ageH === null ? 'Pool age unknown' : `Pool age ${ageH < 48 ? ageH.toFixed(1) + 'h' : (ageH / 24).toFixed(1) + 'd'}`);
 
   // 5. Authorities (15) — live mint/freeze authority = someone can print or freeze you.
-  let authPts = 15;
-  if (t.mintAuthority) { authPts -= 8; flags.push({ level: 'red', text: 'Mint authority is still live — supply can be inflated after you buy.' }); }
-  if (t.freezeAuthority) { authPts -= 7; flags.push({ level: 'red', text: 'Freeze authority is still live — your tokens can be frozen in your wallet.' }); }
-  add('Mint / freeze authority', Math.max(authPts, 0), 15,
-    t.mintAuthority || t.freezeAuthority ? 'One or more authorities still live' : 'Both authorities renounced / absent');
+  // CoinGecko token-info reports these as "yes"/"no" strings, not addresses/null:
+  // "no" is truthy, so it must never be read as a live authority. Unknown
+  // (undefined, e.g. board rows) scores neutral half-points, never "renounced".
+  const authState = (v) => {
+    if (v === undefined) return 'unknown';
+    if (v === null || v === false || v === '' ||
+        (typeof v === 'string' && ['no', 'false', 'none', 'renounced'].includes(v.trim().toLowerCase()))) return 'absent';
+    return 'live';
+  };
+  const mintState = authState(t.mintAuthority);
+  const freezeState = authState(t.freezeAuthority);
+  let authPts = (mintState === 'absent' ? 8 : mintState === 'unknown' ? 4 : 0) +
+                (freezeState === 'absent' ? 7 : freezeState === 'unknown' ? 3.5 : 0);
+  if (mintState === 'live') flags.push({ level: 'red', text: 'Mint authority is still live — supply can be inflated after you buy.' });
+  if (freezeState === 'live') flags.push({ level: 'red', text: 'Freeze authority is still live — your tokens can be frozen in your wallet.' });
+  add('Mint / freeze authority', authPts, 15,
+    mintState === 'live' || freezeState === 'live' ? 'One or more authorities still live'
+    : mintState === 'unknown' || freezeState === 'unknown' ? 'Authority status unknown — check the token for the full verdict'
+    : 'Both authorities renounced / absent');
 
   // 6. GT Score (10) — CoinGecko's own token score, passed through
   const gtPts = t.gtScore != null ? 10 * clamp(t.gtScore / 100, 0, 1) : 5;

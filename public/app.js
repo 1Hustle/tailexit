@@ -124,8 +124,16 @@ async function wallet() {
     banner.classList.add('live');
     banner.textContent = '🟢 LIVE — Data by CoinGecko API (Solana onchain).';
   }
-  check('');
-  board('trending');
+  // Deep link: ?mint=<address> preloads that token's check (demo/recording
+  // links, shareable verdicts); ?board=new opens the new-pools board.
+  const params = new URLSearchParams(location.search);
+  const mint = (params.get('mint') || '').trim();
+  if (mint) { $('#mint').value = mint; check(mint); }
+  else if (mode === 'sample') check('');
+  else $('#check-out').innerHTML = '<p class="hint">Paste a mint above, or tap any row on the board below to check its exit door.</p>';
+  const kind = params.get('board') === 'new' ? 'new' : 'trending';
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x.dataset.kind === kind));
+  board(kind);
 })();
 
 $('#check-btn').addEventListener('click', () => check($('#mint').value.trim()));
