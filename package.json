@@ -1,0 +1,11 @@
+{
+  "name": "tailexit",
+  "version": "0.1.0",
+  "description": "TailExit — can you actually get out? Exit-liquidity scoring for long-tail Solana tokens, powered by CoinGecko API.",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/scoring.test.js"
+  }
+}

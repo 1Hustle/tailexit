@@ -1,0 +1,43 @@
+# TailExit demo script (≤3:00, one take, phone screen-record)
+
+Record in **LIVE mode** (green "LIVE — Data by CoinGecko API" banner visible).
+Speak naturally — this is a guide, not a teleprompter. Total spoken words ≈ 380 = ~2:40.
+
+**[0:00–0:25] The problem (show the app home)**
+> "I'm Thunter, building from Nigeria. Every crypto screener asks one question: will it
+> pump? But in the long tail — millions of Solana tokens with tiny liquidity — people
+> don't lose money entering. They lose it trying to exit. So I built TailExit: it scores
+> the exit door before you buy."
+
+**[0:25–1:10] The trap (paste a real thin/new token mint Flint picks that morning)**
+> "Here's a token that's pumping right now. Green chart. But look at the exit score —
+> [read score], TRAP RISK. The pool only holds [reserve]. Its FDV is [X] times the
+> liquidity. Mint authority is still live, so supply can be inflated after I buy. If I
+> put in $250, selling costs me [impact]% in price impact alone. The chart never told
+> me any of that."
+
+**[1:10–1:45] The healthy contrast (paste a deep-liquidity Solana token)**
+> "Same check on a healthy token: EXITABLE, [score] out of 100. Max sensible position —
+> the biggest buy that still exits under 2% impact — is about [amount]. Every point in
+> the score is accounted for here: liquidity, FDV versus liquidity, volume sanity, pool
+> age, authorities, CoinGecko's GT Score, holder spread. And the mint is verified
+> directly on Solana mainnet."
+
+**[1:45–2:20] The board (scroll to long-tail board, tap New pools)**
+> "This is the long-tail board: trending and new Solana pools from CoinGecko, ranked by
+> exit score — not by pump. The +200% token with a live mint authority sinks to the
+> bottom. The quiet survivor with real liquidity rises. That's discovery inverted:
+> find tokens you can actually leave."
+
+**[2:20–2:50] Wallet + close (wallet scan if live, else copy-verdict button)**
+> "Paste any Solana wallet and it totals your trapped value — holdings you couldn't sell
+> without crashing your own price. One click copies a shareable verdict. TailExit:
+> before you ask if it will pump, ask if you can get out. Data by CoinGecko API, built
+> on Solana. Thank you."
+
+## Recording checklist
+- [ ] LIVE banner visible in first frame (not sample mode — sample = disqualification risk)
+- [ ] Real token mints chosen same-day (Flint supplies: 1 trap, 1 healthy)
+- [ ] Under 3:00 total; trim pauses, don't re-record for perfection
+- [ ] Upload YouTube (anyone-with-link) or X; send Flint the link
+- [ ] No API key visible anywhere on screen
