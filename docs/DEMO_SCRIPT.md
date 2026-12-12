@@ -16,6 +16,13 @@ Speak naturally — this is a guide, not a teleprompter. Total spoken words ≈ 
 > pool, churn volume, young pool, live authority, whichever are actually shown.]
 > The chart never told me any of that."
 >
+> 💡 Optional proof line (verified live 12 Dec evening, re-check before recording):
+> "Yesterday this token, Justice for punch, was up 297% and TailExit still capped a
+> sensible position at $223 — thin $21.9k pool, volume 21× the reserve. Tonight it's
+> down 68.8%, the pool is $13.4k, and the cap is $136. The warning came before the crash."
+> Use only if the numbers on screen still support it on recording day; otherwise
+> Flint supplies a fresh trap token that morning.
+>
 > ⚠️ Read the flags that are on screen; never assume one. (11 Dec fix: CoinGecko
 > reports authority as "yes"/"no" — most pump.fun-style tokens have it renounced,
 > so a "mint authority still live" line is usually false. The app now parses it
