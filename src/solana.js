@@ -29,7 +29,10 @@ async function verifyMint(mint) {
       rpc('getAccountInfo', [mint, { encoding: 'jsonParsed' }]),
       rpc('getTokenSupply', [mint]),
     ]);
-    const acc = account.status === 'fulfilled' ? account.value?.value : null;
+    if (account.status === 'rejected') {
+      return { verified: false, reason: `Chain check unavailable (${account.reason?.message || 'RPC error'}).` };
+    }
+    const acc = account.value?.value;
     if (!acc) return { verified: false, reason: 'Mint account not found on Solana mainnet.' };
     const sup = supply.status === 'fulfilled' ? supply.value?.value : null;
     return {
