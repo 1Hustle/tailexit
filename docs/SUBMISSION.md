@@ -42,14 +42,14 @@ a safety tool shouldn't ask for trust before giving value.
 **Links to fill at submission:**
 - Live app: [deploy URL — see PLAN.md; fallback: repo link]
 - GitHub (public): https://github.com/1Hustle/tailexit [confirm after push]
-- Demo video (≤3 min): [YouTube/X link]
+- Demo video (≤3 min): [awaiting his YouTube/X upload link — video ready, 2:21]
 - X: @hustleone21
 
 **Pre-submit checklist (from listing rules):**
-- [ ] Working build, live data in demo (not sample mode)
+- [x] Working build, live data in demo (not sample mode) — 2:21 demo built 14 Dec, awaiting his upload link
 - [ ] Public GitHub repo, README with setup + .env.example (no real keys — verify!)
 - [ ] README "How CoinGecko API is used" + "How Solana is used" sections ✓ (written)
-- [ ] 2–4 screenshots/GIFs in README
+- [x] 2–4 screenshots/GIFs in README (4 live screenshots added 14 Dec)
 - [ ] Demo video ≤3 min, viewable by anyone with link
 - [ ] CoinGecko attribution visible wherever data is shown ✓ (banner + footer)
 - [ ] One project, one track (Trading) ✓

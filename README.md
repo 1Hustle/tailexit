@@ -28,11 +28,16 @@ TailExit scores any Solana token's **exit door** before you buy:
 
 ## Screenshots
 
-<!-- TODO before submission: 2–4 screenshots/GIFs in screenshots/ (required by the rules).
-     1) Trap-risk verdict  2) Board ranked by exit  3) Wallet trapped value  4) Score breakdown -->
-_Live CoinGecko Analyst key wired and verified 11 Dec 2026 (trending/new pools, token
-check, wallet balances all serving real Solana data). Screenshots to be captured from the
-live app before submission._
+Captured from the live app on 14 Dec 2026 (green "LIVE — Data by CoinGecko API" banner
+visible; no API key shown anywhere).
+
+![TailExit home, live CoinGecko data](screenshots/01-home-live.png)
+
+![Thin-pool verdict: Justice for punch, 63/100, $91 max sensible position](screenshots/02-thin-verdict.png)
+
+![Exitable verdict: Catecoin, 91/100](screenshots/03-exitable-verdict.png)
+
+![Long-tail board ranked by exit score](screenshots/04-board.png)
 
 ## Run it (judges: 30 seconds, zero dependencies)
 
