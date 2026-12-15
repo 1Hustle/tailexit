@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailExit — Can you actually get out?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">🚪 TailExit</div>
+  <div class="tag">Every screener asks <em>“will it pump?”</em> We ask the only question that matters in the long tail: <strong>can you actually get out?</strong></div>
+  <div id="mode-banner" class="banner hidden"></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Check a Solana token before you buy it</h2>
+    <div class="row">
+      <input id="mint" type="text" placeholder="Paste a Solana token mint address…" autocomplete="off" spellcheck="false">
+      <button id="check-btn">Check the exit →</button>
+    </div>
+    <div id="samples" class="samples"></div>
+    <div id="check-out"></div>
+  </section>
+
+  <section class="card">
+    <div class="row spread">
+      <h2 id="board-title">Long-tail board — ranked by exit, not by pump</h2>
+      <div>
+        <button class="tab active" data-kind="trending">Trending pools</button>
+        <button class="tab" data-kind="new">New pools</button>
+      </div>
+    </div>
+    <p class="hint">The greenest chart on Solana is worthless if the pool can't absorb your sell. This board ranks by how safely you could leave.</p>
+    <div id="board-out">Loading…</div>
+  </section>
+
+  <section class="card">
+    <h2>Wallet trapped-value check</h2>
+    <p class="hint">Paste any Solana wallet. We score every holding's exit door and total the value sitting in trap-risk tokens.</p>
+    <div class="row">
+      <input id="wallet" type="text" placeholder="Solana wallet address…" autocomplete="off" spellcheck="false">
+      <button id="wallet-btn">Scan wallet</button>
+    </div>
+    <div id="wallet-out"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Live data by CoinGecko API (GeckoTerminal public onchain API, no key in your browser) · Mint verification via Solana mainnet RPC · Full server version + wallet scan: github.com/1Hustle/tailexit · Exit Score and impact estimates are TailExit's own computation, not CoinGecko fields and not financial advice. Impact model: constant-product pool, quote reserve ≈ pool reserve ÷ 2; estimate only, not a swap quote.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
