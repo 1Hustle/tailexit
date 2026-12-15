@@ -2,6 +2,8 @@
 
 **Long Tail hackathon (CoinGecko API × Superteam) · Trading & Financial Markets track**
 
+**▶ Live demo: https://1hustle.github.io/tailexit/** — runs in your browser on CoinGecko's public GeckoTerminal API, no key needed. Demo video: https://youtu.be/axzyzQVjsRo
+
 Every screener in crypto asks *"will it pump?"* In the long tail — 51M+ onchain tokens,
 most with a few thousand dollars of liquidity — that is the wrong question. The right
 question is: **can you actually get out, and at what cost?**
